@@ -25,6 +25,8 @@ platforms:
     pre_build_image: true
     groups:
       - pg_cluster
+    networks:
+      - name: zabbix-ha-test
 
   - name: pg-node2
     image: geerlingguy/docker-debian12-ansible:latest
@@ -36,6 +38,8 @@ platforms:
     pre_build_image: true
     groups:
       - pg_cluster
+    networks:
+      - name: zabbix-ha-test
 
   - name: pg-node3
     image: geerlingguy/docker-debian12-ansible:latest
@@ -47,6 +51,8 @@ platforms:
     pre_build_image: true
     groups:
       - pg_cluster
+    networks:
+      - name: zabbix-ha-test
 
 provisioner:
   name: ansible
